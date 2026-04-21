@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+    <title>Lingo Quest</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+    <style>
+        body { font-family: Arial; margin:0; background:#eef2f3; }
+        header { background:#1e2a38; color:white; padding:15px; text-align:center; }
+        nav a { margin:0 10px; color:white; text-decoration:none; }
+        .container { max-width:700px; margin:auto; padding:20px; }
+        .card { background:white; padding:20px; margin:15px 0; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+        input, select { width:100%; padding:8px; margin:6px 0; }
+        button { padding:10px; background:#3498db; color:white; border:none; border-radius:5px; }
+        .error { color:red; font-size:12px; }
+        footer { background:#1e2a38; color:white; text-align:center; padding:10px; }
+    </style>
+</head>
+
+<body ng-controller="ctrl">
+
+<header>
+    <h2>Lingo Quest</h2>
+    <nav>
+        <a href="" ng-click="page='home'">Home</a>
+        <a href="" ng-click="page='lesson'">Lesson</a>
+        <a href="" ng-click="page='quiz'">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div class="card" ng-show="page=='home'">
+    <h3>Welcome</h3>
+    <button ng-click="loadData()">Load Data (AJAX)</button>
+    <p>{{msg}}</p>
+</div>
+
+<!-- LESSON -->
+<div class="card" ng-show="page=='lesson'">
+    <h3>Lesson</h3>
+
+    <form name="f">
+
+        Name:
+        <input type="text" name="name" ng-model="user.name" required>
+        <span class="error" ng-show="f.name.$touched && f.name.$invalid">Required</span>
+
+        DOB:
+        <input type="date" name="dob" ng-model="user.dob" required>
+        <span class="error" ng-show="f.dob.$touched && f.dob.$invalid">Required</span>
+
+        Age:
+        <input type="number" name="age" ng-model="user.age" min="1" max="100" required>
+        <span class="error" ng-show="f.age.$touched && f.age.$invalid">Invalid Age</span>
+
+        Email:
+        <input type="email" name="email" ng-model="user.email" required>
+        <span class="error" ng-show="f.email.$touched && f.email.$invalid">Invalid Email</span>
+
+        Mobile:
+        <input type="number" name="mobile" ng-model="user.mobile" required>
+        <span class="error" ng-show="f.mobile.$touched && f.mobile.$invalid">Invalid Mobile</span>
+
+        <br><br>
+        <button ng-disabled="f.$invalid">Submit</button>
+
+    </form>
+</div>
+
+<!-- QUIZ -->
+<div class="card" ng-show="page=='quiz'">
+    <h3>Quiz</h3>
+
+    <p>1. Capital of India?</p>
+    <input type="radio" ng-model="q1" value="Delhi"> Delhi
+    <input type="radio" ng-model="q1" value="Mumbai"> Mumbai
+
+    <p>2. Hello in Hindi?</p>
+    <input type="radio" ng-model="q2" value="Namaste"> Namaste
+    <input type="radio" ng-model="q2" value="Hello"> Hello
+
+    <p>3. Thank you in French?</p>
+    <input type="radio" ng-model="q3" value="Merci"> Merci
+    <input type="radio" ng-model="q3" value="Gracias"> Gracias
+
+    <p>4. Bye in English?</p>
+    <input type="radio" ng-model="q4" value="Goodbye"> Goodbye
+    <input type="radio" ng-model="q4" value="Hola"> Hola
+
+    <p>5. Yes in Hindi?</p>
+    <input type="radio" ng-model="q5" value="Haan"> Haan
+    <input type="radio" ng-model="q5" value="No"> No
+
+    <br><br>
+    <button ng-click="check()">Submit Quiz</button>
+    <h4>{{result}}</h4>
+</div>
+
+</div>
+
+<!-- FOOTER CONTACT INFO -->
+<footer>
+    <p>📧 Email: example123@email.com</p>
+    <p>📞 Phone: 9876543210</p>
+    <p>🌐 Website: https://codewithanibunny.github.io/CIA-1</p>
+</footer>
+
+<script>
+var app = angular.module("app", []);
+
+app.controller("ctrl", function($scope, $http){
+    $scope.page = "home";
+
+    // AJAX
+    $scope.loadData = function(){
+        $http.get("https://jsonplaceholder.typicode.com/posts/1")
+        .then(function(){
+            $scope.msg = "AJAX Data Loaded";
+        }, function(){
+            $scope.msg = "Error";
+        });
+    };
+
+    // QUIZ
+    $scope.check = function(){
+        let score = 0;
+        if($scope.q1=="Delhi") score++;
+        if($scope.q2=="Namaste") score++;
+        if($scope.q3=="Merci") score++;
+        if($scope.q4=="Goodbye") score++;
+        if($scope.q5=="Haan") score++;
+
+        $scope.result = "Score: " + score + "/5";
+    };
+});
+</script>
+
+</body>
+</html>
